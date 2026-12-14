@@ -1,0 +1,136 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $M$ be a finite monoid, $k$ a splitting field for $M$ of characteristic $p\\ge 0$, and $V$ a nonzero finite-dimensional unital $kM$-module.",
+      "id": "finite-split-domain",
+      "lean_fragment": "  ∀ (k M V : Type*) (p : ℕ) [Field k] [CharP k p] [Monoid M] [Finite M] [Fintype Mˣ]\n    [AddCommGroup V] [Module k V] [FiniteDimensional k V] [Nontrivial V]\n    (ρ : Representation k M V) (hsplit : heTubbenhauerSplittingField k M)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume that $\\rho(m)=\\mathrm{id}_V$ implies $m=1$.",
+      "id": "identity-reflection",
+      "lean_fragment": "    (hidentity : ∀ m : M, ρ m = 1 → m = 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $G=M^\\times$ and $\\rho\\colon M\\to\\operatorname{End}_k(V)$ be the given action. For $n\\ge 0$, let $b(n)$ count the indecomposable $kM$-direct summands of $V^{\\otimes n}$ in a Krull–Schmidt decomposition, with multiplicity, for the diagonal action.",
+      "id": "tensor-summand-count",
+      "lean_fragment": "def heTubbenhauerSummandCount {k M W : Type*} [Field k] [AddCommGroup W] [Module k W]\n    (action : M → Module.End k W) (b : ℕ) : Prop :=\n  ∃ U : Fin b → Submodule k W,\n    DirectSum.IsInternal U ∧ ∀ i, heTubbenhauerIndecomposable action (U i)\n\ndef heTubbenhauerTensorAction {k M V : Type*} [Field k] [Monoid M]\n    [AddCommGroup V] [Module k V] (ρ : Representation k M V) (n : ℕ) :\n    M → Module.End k (TensorPower k n V) :=\n  fun m => PiTensorProduct.map (fun _ : Fin n => ρ m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $g_1,\\ldots,g_N$ represent the $p$-regular conjugacy classes of $G$. When $p=0$, use all conjugacy classes. When $p>0$, use the classes of elements whose orders are prime to $p$.",
+      "id": "regular-unit-classes",
+      "lean_fragment": "    (hregular : ∀ t, heTubbenhauerPRegular p (g t))\n    (hclasses : ∀ x : Mˣ, heTubbenhauerPRegular p x →\n      ∃! t : Fin r, ∃ y : Mˣ, y * g t * y⁻¹ = x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$S_t=\\sum_{[U]\\in\\operatorname{Irr}_k(G)}\\varphi_U(g_t^{-1}),$$\nwhere $\\operatorname{Irr}_k(G)$ consists of the isomorphism classes of simple $kG$-modules and $\\varphi_U$ is the complex-valued Brauer character.",
+      "id": "simple-character-column",
+      "lean_fragment": "    (hsimple : ∀ i, heTubbenhauerSimple (simple i))\n    (hrows : ∀ (d' : ℕ) (σ : Representation k Mˣ (Fin d' → k)),\n      heTubbenhauerSimple σ → ∃! i : Fin s, heTubbenhauerEquivalent (simple i) σ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\varphi_U$ is the complex-valued Brauer character.",
+      "id": "brauer-eigenvalues",
+      "lean_fragment": "noncomputable def heTubbenhauerBrauerCharacter {k G : Type*} [Field k] [Group G]\n    {d : ℕ} (ρ : Representation k G (Fin d → k))\n    (e : ℕ) (ζ : AlgebraicClosure k) (η : ℂ) (g : G) : ℂ := by\n  classical\n  let polynomial := (LinearMap.charpoly (ρ g)).map (algebraMap k (AlgebraicClosure k))\n  exact (polynomial.roots.map (heTubbenhauerLift e ζ η)).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a $p$-regular $g\\in Z_V(G)$, let $\\omega_V(g)$ be the complex root of unity lifting the scalar of $\\rho(g)$, using the same multiplicative identification of roots of unity as for the Brauer characters.",
+      "id": "compatible-root-lift",
+      "lean_fragment": "    (e : ℕ) (he : 0 < e) (heprime : p = 0 ∨ ¬ p ∣ e)\n    (heorders : ∀ x : Mˣ, heTubbenhauerPRegular p x → orderOf x ∣ e)\n    (ζ : AlgebraicClosure k) (η : ℂ) (hζ : IsPrimitiveRoot ζ e) (hη : IsPrimitiveRoot η e),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "using the same multiplicative identification of roots of unity as for the Brauer characters.",
+      "id": "root-lift-definition",
+      "lean_fragment": "noncomputable def heTubbenhauerLift {k : Type*} [Field k]\n    (e : ℕ) (ζ : AlgebraicClosure k) (η : ℂ) (eigenvalue0 : AlgebraicClosure k) : ℂ := by\n  classical\n  exact ∑ j : Fin e, if eigenvalue0 = ζ ^ j.val then η ^ j.val else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $Z_V(G)$ for the set of units acting by scalars on $V$.",
+      "id": "scalar-unit-support",
+      "lean_fragment": "  exact if h : ∃ a : k, ρ m = a • (1 : Module.End k V) then\n    (heTubbenhauerLift e ζ η (algebraMap k (AlgebraicClosure k) (Classical.choose h))) ^ n\n  else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the following an asymptotic equivalent of $b(n)$?\n$$a(n)=\\frac{(\\dim_k V)^n}{|G|}\\sum_{\\substack{1\\le t\\le N\\\\g_t\\in Z_V(G)}} S_t\\,\\omega_V(g_t)^n.$$",
+      "id": "scalar-weighted-formula",
+      "lean_fragment": "  ((∑ t : Fin r,\n    (∑ i : Fin s, heTubbenhauerBrauerCharacter (simple i) e ζ η ((g t)⁻¹)) *\n      heTubbenhauerScalarTerm ρ e ζ η (g t : M) n) *\n    (Module.finrank k V : ℂ) ^ n) / (Fintype.card Mˣ : ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here asymptotic equivalence means that $a(n)$ is eventually nonzero and $b(n)/a(n)\\to 1$ as $n\\to\\infty$. This is the asymptotic formula for the restriction of $V$ to $G$.",
+      "id": "asymptotic-equivalence",
+      "lean_fragment": "    let a := heTubbenhauerAsymptotic ρ g simple e ζ η\n    (∃ b : ℕ → ℕ, ∀ n, heTubbenhauerSummandCount (heTubbenhauerTensorAction ρ n) (b n)) ∧\n      (∀ᶠ n in Filter.atTop, a n ≠ 0) ∧\n      ∀ b : ℕ → ℕ, (∀ n, heTubbenhauerSummandCount (heTubbenhauerTensorAction ρ n) (b n)) →\n        Filter.Tendsto (fun n : ℕ => (b n : ℂ) / a n) Filter.atTop (nhds 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e88609cac385c1cb9107e741ef9792223f3c579f",
+  "reading": {
+    "en": {
+      "contribution": "The proposition states the predicted asymptotic as a ratio limit for the number of indecomposable summands counted with multiplicity. It specifies the inverse-class Brauer character sums, the common lift of roots of unity, and the contribution of each regular class acting by scalars.",
+      "credit": "David He and Daniel Tubbenhauer posed the conjecture and proved the case with an injective extension of a projective indecomposable module of the unit group. David He proved the group formula. In a later preprint, He and Tubbenhauer showed how the existence of a unit-induced direct summand would imply the monoid formula over algebraically closed fields. Trureturing formalized that existence statement over algebraically closed fields.",
+      "motivation": "The number of indecomposable summands in a monoid representation can grow rapidly under tensor powers. The conjecture predicts that growth from the character table of the group of units. Units that act by scalars can make the leading coefficient periodic.",
+      "statement": "Let $G=M^\\times$ and $\\rho\\colon M\\to\\operatorname{End}_k(V)$ be the given action. For $n\\ge 0$, let $b(n)$ count the indecomposable $kM$-direct summands of $V^{\\otimes n}$ in a Krull–Schmidt decomposition, with multiplicity, for the diagonal action.\n\nLet $g_1,\\ldots,g_N$ represent the $p$-regular conjugacy classes of $G$. When $p=0$, use all conjugacy classes. When $p>0$, use the classes of elements whose orders are prime to $p$. Define\n$$S_t=\\sum_{[U]\\in\\operatorname{Irr}_k(G)}\\varphi_U(g_t^{-1}),$$\nwhere $\\operatorname{Irr}_k(G)$ consists of the isomorphism classes of simple $kG$-modules and $\\varphi_U$ is the complex-valued Brauer character. Write $Z_V(G)$ for the set of units acting by scalars on $V$. For a $p$-regular $g\\in Z_V(G)$, let $\\omega_V(g)$ be the complex root of unity lifting the scalar of $\\rho(g)$, using the same multiplicative identification of roots of unity as for the Brauer characters.\n\nIs the following an asymptotic equivalent of $b(n)$?\n$$a(n)=\\frac{(\\dim_k V)^n}{|G|}\\sum_{\\substack{1\\le t\\le N\\\\g_t\\in Z_V(G)}} S_t\\,\\omega_V(g_t)^n.$$\nHere asymptotic equivalence means that $a(n)$ is eventually nonzero and $b(n)/a(n)\\to 1$ as $n\\to\\infty$. This is the asymptotic formula for the restriction of $V$ to $G$.",
+      "title": "Brauer character asymptotics for indecomposable summands in tensor powers of monoid representations"
+    },
+    "zh": {
+      "contribution": "登记命题用商极限陈述按重数计的不可分解直和项数的主渐近项。它明确给出逆元共轭类的 Brauer 特征标列和、共同的单位根提升，以及每个作标量作用的正则类的贡献。",
+      "credit": "David He 与 Daniel Tubbenhauer 提出原猜想，并证明了单位群的某个投射不可分解模经零延拓后为内射模的情形。David He 证明了群侧公式。He 与 Tubbenhauer 在后续预印本中说明，若存在单位群诱导直和项，则可在代数闭域上推出幺半群公式。Trureturing 形式化了代数闭域上的这项存在结论。",
+      "motivation": "有限幺半群表示取张量幂后，不可分解直和项的数目可迅速增长。原猜想用单位群的特征表预测这一增长。作标量作用的可逆元可使主项系数随次数周期变化。",
+      "statement": "记 $G=M^\\times$，给定作用为 $\\rho\\colon M\\to\\operatorname{End}_k(V)$。对 $n\\ge 0$，令 $b(n)$ 为 $V^{\\otimes n}$ 在对角作用下作为 $kM$-模的 Krull–Schmidt 分解中不可分解直和项的个数，按重数计。\n\n令 $g_1,\\ldots,g_N$ 代表 $G$ 的全部 $p$-正则共轭类。$p=0$ 时取全部共轭类。$p>0$ 时取元素阶与 $p$ 互素的共轭类。定义\n$$S_t=\\sum_{[U]\\in\\operatorname{Irr}_k(G)}\\varphi_U(g_t^{-1}),$$\n其中 $\\operatorname{Irr}_k(G)$ 是单 $kG$-模的同构类集合，$\\varphi_U$ 是取复数值的 Brauer 特征标。记 $Z_V(G)$ 为单位群 $G$ 中在 $V$ 上作标量作用的元素的集合。对 $p$-正则的 $g\\in Z_V(G)$，令 $\\omega_V(g)$ 为 $\\rho(g)$ 的标量在复数中的单位根提升，提升采用与 Brauer 特征标相同的单位根乘法对应。\n\n以下序列是否与 $b(n)$ 渐近等价？\n$$a(n)=\\frac{(\\dim_k V)^n}{|G|}\\sum_{\\substack{1\\le t\\le N\\\\g_t\\in Z_V(G)}} S_t\\,\\omega_V(g_t)^n.$$\n这里渐近等价指 $a(n)$ 最终非零，且 $n\\to\\infty$ 时 $b(n)/a(n)\\to 1$。该式也是 $V$ 限制到 $G$ 后的渐近公式。",
+      "title": "幺半群表示张量幂的不可分解直和项数的 Brauer 特征标渐近公式"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-200619-26C8-BrauerCharacterAsymptoticsForMonoidTensorSummands",
+  "review_scope": {
+    "boundary_cases": "零次张量幂是带平凡作用的一维模。零表示在恒等反映下只可能出现在平凡幺半群上，其正次数的原文商无定义。非平凡标量单位根可使主项的系数依赖于次数的同余类。",
+    "correspondence": {
+      "conclusion": "每个自然数次数上存在不可分解直和分解给出的计数。特征标公式 a(n) 最终非零，且对任意逐点合法计数 b，复数商 b(n)/a(n) 趋于 1。",
+      "correspondence": "Target 第 5 至 77 行展开题面所用对象，第 81 至 95 行全称绑定域、作用及制表数据，第 96 至 100 行给出三个结论分量。Krull–Schmidt 唯一性给出计数与分解无关。所有允许的根提升给出同一全和，因为改变根群对应等价于将正则共轭类按一个可逆幂重新编号。https://github.com/lean4human/L4H-20261214-200619-26C8-BrauerCharacterAsymptoticsForMonoidTensorSummands/blob/e88609cac385c1cb9107e741ef9792223f3c579f/README.md https://github.com/lean4human/L4H-20261214-200619-26C8-BrauerCharacterAsymptoticsForMonoidTensorSummands/blob/e88609cac385c1cb9107e741ef9792223f3c579f/lean/targets/proposition/Target.lean",
+      "definitions": "G 是 M 的单位群。b(n) 按重数计对角张量幂的不可分解 kM 直和项。S_t 对每个单 kG 模同构类在 g_t 的逆元处取 Brauer 特征标值并求和。ω_V 是标量可逆元的标量作用经同一乘法根群同构得到的复单位根。",
+      "hypotheses": "M 为有限幺半群，k 为特征 p 的分裂域，V 为非零有限维含幺 kM 模。恒等映射的原像只有幺元。正则共轭类及单模的代表系均完整且每类恰一次。共同阶数 e 在正特征下与 p 互素，且为所有正则元阶的倍数。两个本原根确定共同提升。",
+      "reviewer": "site-review-XQiMPxe-jrZG-ZDcZl3t_e65ZSvdCb7gmakFsfM4rvE",
+      "scope": "本次审查覆盖修订 4 冻结内容的原题、每组量词、公式和归功。题域为原论文猜想的首项。审查依据固定文本、文件字节、数学推导和已接受格式的回执。",
+      "source_statement": "David He 与 Daniel Tubbenhauer 的《Growth problems for representations of finite monoids》，arXiv:2502.02849v1 第 1 页第 1A 至 1B 节、第 2 页猜想 1B.1(a) 及式 (1B.2)。v2 第 2 页猜想 1 第 1 项及式 (1) 重述该式。第 4 版冻结 README 第 5 至 13 行给出英文题面，第 35 至 43 行给出中文题面，第 17 至 29 行给出出处、假设及归功。https://arxiv.org/pdf/2502.02849v1#page=1 https://arxiv.org/pdf/2502.02849v1#page=2 https://arxiv.org/pdf/2502.02849v2#page=2"
+    },
+    "dependencies": "形式陈述使用 Mathlib 的有限维表示、张量幂、内部直和、特征多项式、代数闭包、本原单位根及滤子极限。文献依据包括 He 的群侧公式与后续论文中的张量恒等式。固定的 Trureturing 声明提供代数闭域上的非零诱导直和项。https://arxiv.org/abs/2408.04196 https://arxiv.org/pdf/2508.04054v1#page=11 https://github.com/the-omega-institute/trureturing/blob/dfe5f8eb46c599d06897117dea32d97e8acb9f34/D5/S3/HomologicalAlgebra/HeTubbenhauerTensorPowerSummand.lean#L875-L894",
+    "domains": "包含零特征与任意素数特征的分裂域，允许 p 整除单位群阶、单位群平凡或 V 为一维。幺半群的多个非可逆元可以有相同作用。",
+    "nonvacuity": "平凡幺半群和任一维数 d≥1 给出 b(n)=a(n)=dⁿ。𝔽₂ 上 C₂ 的二维正则表示覆盖模特征及非正则元被排除的情形。复数域上 Q₈ 的忠实二维表示检验周期性系数。",
+    "preparer": "site-publication-e88609cac385c1cb9107e741ef9792223f3c579f",
+    "reviewer": "site-review-XQiMPxe-jrZG-ZDcZl3t_e65ZSvdCb7gmakFsfM4rvE",
+    "source_sha256": "b677baae38e2376cf34d1f420ba06f98471efb81f82b7c95d5329f10c81cf521",
+    "target_digest": "5ff561dcc913b9fb18df264ead78c097a358361dcbb13d32bbefd7117ed6f6cd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "David He",
+      "Daniel Tubbenhauer"
+    ],
+    "locator": "First version, page two, Conjecture One B dot One, part a. Revised version, page two, Conjecture One, first item.",
+    "path": "README.md",
+    "prior_credit": "David He and Daniel Tubbenhauer posed the monoid formula and proved the case with an injective extension of a projective indecomposable unit-group module. David He gave the group formula. He and Tubbenhauer derived the monoid formula from the existence of a unit-induced direct summand in a subsequent preprint. The Trureturing declaration establishes the direct-summand existence statement over algebraically closed fields.",
+    "revision": "e88609cac385c1cb9107e741ef9792223f3c579f",
+    "sha256": "b677baae38e2376cf34d1f420ba06f98471efb81f82b7c95d5329f10c81cf521"
+  },
+  "source_digest": "b677baae38e2376cf34d1f420ba06f98471efb81f82b7c95d5329f10c81cf521",
+  "sources": {
+    "README.md": {
+      "sha256": "b677baae38e2376cf34d1f420ba06f98471efb81f82b7c95d5329f10c81cf521"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef heTubbenhauerInvariant {k M W : Type*} [Field k] [AddCommGroup W] [Module k W]\n    (action : M → Module.End k W) (U : Submodule k W) : Prop :=\n  ∀ m, U ≤ U.comap (action m)\n\ndef heTubbenhauerIndecomposable {k M W : Type*} [Field k] [AddCommGroup W] [Module k W]\n    (action : M → Module.End k W) (U : Submodule k W) : Prop :=\n  U ≠ ⊥ ∧ heTubbenhauerInvariant action U ∧\n    ∀ A B : Submodule k W,\n      heTubbenhauerInvariant action A → heTubbenhauerInvariant action B →\n        Disjoint A B → A ⊔ B = U → A = ⊥ ∨ B = ⊥\n\n/-- An internal decomposition indexed by `Fin b` counts isomorphic summands with multiplicity. -/\ndef heTubbenhauerSummandCount {k M W : Type*} [Field k] [AddCommGroup W] [Module k W]\n    (action : M → Module.End k W) (b : ℕ) : Prop :=\n  ∃ U : Fin b → Submodule k W,\n    DirectSum.IsInternal U ∧ ∀ i, heTubbenhauerIndecomposable action (U i)\n\ndef heTubbenhauerTensorAction {k M V : Type*} [Field k] [Monoid M]\n    [AddCommGroup V] [Module k V] (ρ : Representation k M V) (n : ℕ) :\n    M → Module.End k (TensorPower k n V) :=\n  fun m => PiTensorProduct.map (fun _ : Fin n => ρ m)\n\ndef heTubbenhauerSimple {k M : Type*} [Field k] [Monoid M] {d : ℕ}\n    (ρ : Representation k M (Fin d → k)) : Prop :=\n  0 < d ∧ ∀ U : Submodule k (Fin d → k),\n    heTubbenhauerInvariant ρ U → U = ⊥ ∨ U = ⊤\n\n/-- A splitting field for the monoid algebra has only scalar endomorphisms on its simples. -/\ndef heTubbenhauerSplittingField (k M : Type*) [Field k] [Monoid M] : Prop :=\n  ∀ (d : ℕ) (ρ : Representation k M (Fin d → k)),\n    heTubbenhauerSimple ρ →\n      ∀ f : Module.End k (Fin d → k),\n        (∀ m, Commute f (ρ m)) → ∃ a : k, f = a • (1 : Module.End k (Fin d → k))\n\ndef heTubbenhauerEquivalent {k G : Type*} [Field k] [Group G] {d e : ℕ}\n    (ρ : Representation k G (Fin d → k)) (σ : Representation k G (Fin e → k)) : Prop :=\n  ∃ f : (Fin d → k) ≃ₗ[k] (Fin e → k), ∀ g x, f (ρ g x) = σ g (f x)\n\ndef heTubbenhauerPRegular {G : Type*} [Group G] (p : ℕ) (g : G) : Prop :=\n  p = 0 ∨ ¬ p ∣ orderOf g\n\n/-- Match powers of the two primitive roots to lift roots of unity to the complex numbers. -/\nnoncomputable def heTubbenhauerLift {k : Type*} [Field k]\n    (e : ℕ) (ζ : AlgebraicClosure k) (η : ℂ) (eigenvalue0 : AlgebraicClosure k) : ℂ := by\n  classical\n  exact ∑ j : Fin e, if eigenvalue0 = ζ ^ j.val then η ^ j.val else 0\n\n/-- At a p-regular element the eigenvalues are roots of unity. The roots multiset\nof the mapped characteristic polynomial supplies their algebraic multiplicities. -/\nnoncomputable def heTubbenhauerBrauerCharacter {k G : Type*} [Field k] [Group G]\n    {d : ℕ} (ρ : Representation k G (Fin d → k))\n    (e : ℕ) (ζ : AlgebraicClosure k) (η : ℂ) (g : G) : ℂ := by\n  classical\n  let polynomial := (LinearMap.charpoly (ρ g)).map (algebraMap k (AlgebraicClosure k))\n  exact (polynomial.roots.map (heTubbenhauerLift e ζ η)).sum\n\nnoncomputable def heTubbenhauerScalarTerm {k M V : Type*} [Field k] [Monoid M]\n    [AddCommGroup V] [Module k V] (ρ : Representation k M V)\n    (e : ℕ) (ζ : AlgebraicClosure k) (η : ℂ) (m : M) (n : ℕ) : ℂ := by\n  classical\n  exact if h : ∃ a : k, ρ m = a • (1 : Module.End k V) then\n    (heTubbenhauerLift e ζ η (algebraMap k (AlgebraicClosure k) (Classical.choose h))) ^ n\n  else 0\n\nnoncomputable def heTubbenhauerAsymptotic {k M V : Type*} [Field k] [Monoid M]\n    [Fintype Mˣ] [AddCommGroup V] [Module k V] (ρ : Representation k M V)\n    {r s : ℕ} (g : Fin r → Mˣ) {d : Fin s → ℕ}\n    (simple : ∀ i, Representation k Mˣ (Fin (d i) → k))\n    (e : ℕ) (ζ : AlgebraicClosure k) (η : ℂ) (n : ℕ) : ℂ :=\n  ((∑ t : Fin r,\n    (∑ i : Fin s, heTubbenhauerBrauerCharacter (simple i) e ζ η ((g t)⁻¹)) *\n      heTubbenhauerScalarTerm ρ e ζ η (g t : M) n) *\n    (Module.finrank k V : ℂ) ^ n) / (Fintype.card Mˣ : ℂ)\n\n/-- He and Tubbenhauer, first version, Conjecture 1B.1(a). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (k M V : Type*) (p : ℕ) [Field k] [CharP k p] [Monoid M] [Finite M] [Fintype Mˣ]\n    [AddCommGroup V] [Module k V] [FiniteDimensional k V] [Nontrivial V]\n    (ρ : Representation k M V) (hsplit : heTubbenhauerSplittingField k M)\n    (hidentity : ∀ m : M, ρ m = 1 → m = 1)\n    (r s : ℕ) (g : Fin r → Mˣ) (d : Fin s → ℕ)\n    (simple : ∀ i, Representation k Mˣ (Fin (d i) → k))\n    (hregular : ∀ t, heTubbenhauerPRegular p (g t))\n    (hclasses : ∀ x : Mˣ, heTubbenhauerPRegular p x →\n      ∃! t : Fin r, ∃ y : Mˣ, y * g t * y⁻¹ = x)\n    (hsimple : ∀ i, heTubbenhauerSimple (simple i))\n    (hrows : ∀ (d' : ℕ) (σ : Representation k Mˣ (Fin d' → k)),\n      heTubbenhauerSimple σ → ∃! i : Fin s, heTubbenhauerEquivalent (simple i) σ)\n    (e : ℕ) (he : 0 < e) (heprime : p = 0 ∨ ¬ p ∣ e)\n    (heorders : ∀ x : Mˣ, heTubbenhauerPRegular p x → orderOf x ∣ e)\n    (ζ : AlgebraicClosure k) (η : ℂ) (hζ : IsPrimitiveRoot ζ e) (hη : IsPrimitiveRoot η e),\n    let a := heTubbenhauerAsymptotic ρ g simple e ζ η\n    (∃ b : ℕ → ℕ, ∀ n, heTubbenhauerSummandCount (heTubbenhauerTensorAction ρ n) (b n)) ∧\n      (∀ᶠ n in Filter.atTop, a n ≠ 0) ∧\n      ∀ b : ℕ → ℕ, (∀ n, heTubbenhauerSummandCount (heTubbenhauerTensorAction ρ n) (b n)) →\n        Filter.Tendsto (fun n : ℕ => (b n : ℂ) / a n) Filter.atTop (nhds 1)\n",
+    "state": "preparing",
+    "target_digest": "5ff561dcc913b9fb18df264ead78c097a358361dcbb13d32bbefd7117ed6f6cd"
+  },
+  "target_id": "proposition"
+}

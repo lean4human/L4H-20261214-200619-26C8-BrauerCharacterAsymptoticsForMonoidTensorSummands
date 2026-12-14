@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "5ff561dcc913b9fb18df264ead78c097a358361dcbb13d32bbefd7117ed6f6cd",
-      "source": {
-        "revision": "e88609cac385c1cb9107e741ef9792223f3c579f",
-        "path": "README.md",
-        "sha256": "b677baae38e2376cf34d1f420ba06f98471efb81f82b7c95d5329f10c81cf521",
-        "authors": [
-          "David He",
-          "Daniel Tubbenhauer"
-        ],
-        "locator": "First version, page two, Conjecture One B dot One, part a. Revised version, page two, Conjecture One, first item.",
-        "prior_credit": "David He and Daniel Tubbenhauer posed the monoid formula and proved the case with an injective extension of a projective indecomposable unit-group module. David He gave the group formula. He and Tubbenhauer derived the monoid formula from the existence of a unit-induced direct summand in a subsequent preprint. The Trureturing declaration establishes the direct-summand existence statement over algebraically closed fields."
-      },
       "reading": {
         "en": {
           "statement": "Let $G=M^\\times$ and $\\rho\\colon M\\to\\operatorname{End}_k(V)$ be the given action. For $n\\ge 0$, let $b(n)$ count the indecomposable $kM$-direct summands of $V^{\\otimes n}$ in a Krull–Schmidt decomposition, with multiplicity, for the diagonal action.\n\nLet $g_1,\\ldots,g_N$ represent the $p$-regular conjugacy classes of $G$. When $p=0$, use all conjugacy classes. When $p>0$, use the classes of elements whose orders are prime to $p$. Define\n$$S_t=\\sum_{[U]\\in\\operatorname{Irr}_k(G)}\\varphi_U(g_t^{-1}),$$\nwhere $\\operatorname{Irr}_k(G)$ consists of the isomorphism classes of simple $kG$-modules and $\\varphi_U$ is the complex-valued Brauer character. Write $Z_V(G)$ for the set of units acting by scalars on $V$. For a $p$-regular $g\\in Z_V(G)$, let $\\omega_V(g)$ be the complex root of unity lifting the scalar of $\\rho(g)$, using the same multiplicative identification of roots of unity as for the Brauer characters.\n\nIs the following an asymptotic equivalent of $b(n)$?\n$$a(n)=\\frac{(\\dim_k V)^n}{|G|}\\sum_{\\substack{1\\le t\\le N\\\\g_t\\in Z_V(G)}} S_t\\,\\omega_V(g_t)^n.$$\nHere asymptotic equivalence means that $a(n)$ is eventually nonzero and $b(n)/a(n)\\to 1$ as $n\\to\\infty$. This is the asymptotic formula for the restriction of $V$ to $G$.",
@@ -36,7 +23,44 @@
           "title": "幺半群表示张量幂的不可分解直和项数的 Brauer 特征标渐近公式",
           "value": "该式用单位群的单模特征标确定有限幺半群表示张量幂的不可分解直和项数的主渐近项，并保留可逆元的标量作用导致的周期性系数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "零次张量幂是带平凡作用的一维模。零表示在恒等反映下只可能出现在平凡幺半群上，其正次数的原文商无定义。非平凡标量单位根可使主项的系数依赖于次数的同余类。",
+        "correspondence": {
+          "conclusion": "每个自然数次数上存在不可分解直和分解给出的计数。特征标公式 a(n) 最终非零，且对任意逐点合法计数 b，复数商 b(n)/a(n) 趋于 1。",
+          "correspondence": "Target 第 5 至 77 行展开题面所用对象，第 81 至 95 行全称绑定域、作用及制表数据，第 96 至 100 行给出三个结论分量。Krull–Schmidt 唯一性给出计数与分解无关。所有允许的根提升给出同一全和，因为改变根群对应等价于将正则共轭类按一个可逆幂重新编号。https://github.com/lean4human/L4H-20261214-200619-26C8-BrauerCharacterAsymptoticsForMonoidTensorSummands/blob/e88609cac385c1cb9107e741ef9792223f3c579f/README.md https://github.com/lean4human/L4H-20261214-200619-26C8-BrauerCharacterAsymptoticsForMonoidTensorSummands/blob/e88609cac385c1cb9107e741ef9792223f3c579f/lean/targets/proposition/Target.lean",
+          "definitions": "G 是 M 的单位群。b(n) 按重数计对角张量幂的不可分解 kM 直和项。S_t 对每个单 kG 模同构类在 g_t 的逆元处取 Brauer 特征标值并求和。ω_V 是标量可逆元的标量作用经同一乘法根群同构得到的复单位根。",
+          "hypotheses": "M 为有限幺半群，k 为特征 p 的分裂域，V 为非零有限维含幺 kM 模。恒等映射的原像只有幺元。正则共轭类及单模的代表系均完整且每类恰一次。共同阶数 e 在正特征下与 p 互素，且为所有正则元阶的倍数。两个本原根确定共同提升。",
+          "reviewer": "site-review-XQiMPxe-jrZG-ZDcZl3t_e65ZSvdCb7gmakFsfM4rvE",
+          "scope": "本次审查覆盖修订 4 冻结内容的原题、每组量词、公式和归功。题域为原论文猜想的首项。审查依据固定文本、文件字节、数学推导和已接受格式的回执。",
+          "source_statement": "David He 与 Daniel Tubbenhauer 的《Growth problems for representations of finite monoids》，arXiv:2502.02849v1 第 1 页第 1A 至 1B 节、第 2 页猜想 1B.1(a) 及式 (1B.2)。v2 第 2 页猜想 1 第 1 项及式 (1) 重述该式。第 4 版冻结 README 第 5 至 13 行给出英文题面，第 35 至 43 行给出中文题面，第 17 至 29 行给出出处、假设及归功。https://arxiv.org/pdf/2502.02849v1#page=1 https://arxiv.org/pdf/2502.02849v1#page=2 https://arxiv.org/pdf/2502.02849v2#page=2"
+        },
+        "dependencies": "形式陈述使用 Mathlib 的有限维表示、张量幂、内部直和、特征多项式、代数闭包、本原单位根及滤子极限。文献依据包括 He 的群侧公式与后续论文中的张量恒等式。固定的 Trureturing 声明提供代数闭域上的非零诱导直和项。https://arxiv.org/abs/2408.04196 https://arxiv.org/pdf/2508.04054v1#page=11 https://github.com/the-omega-institute/trureturing/blob/dfe5f8eb46c599d06897117dea32d97e8acb9f34/D5/S3/HomologicalAlgebra/HeTubbenhauerTensorPowerSummand.lean#L875-L894",
+        "domains": "包含零特征与任意素数特征的分裂域，允许 p 整除单位群阶、单位群平凡或 V 为一维。幺半群的多个非可逆元可以有相同作用。",
+        "evidence": {
+          "audit_sha256": "37b2de866d4b25bb4da1e62bd574325e5811228039f5e137ad348bb2149e71ba",
+          "owner_pull_request": 2,
+          "proposal_sha256": "bc26846da3b9b422291f5fed096d5b46ce136f61cb6ba47134c677d2d8694e86"
+        },
+        "nonvacuity": "平凡幺半群和任一维数 d≥1 给出 b(n)=a(n)=dⁿ。𝔽₂ 上 C₂ 的二维正则表示覆盖模特征及非正则元被排除的情形。复数域上 Q₈ 的忠实二维表示检验周期性系数。",
+        "preparer": "site-publication-e88609cac385c1cb9107e741ef9792223f3c579f",
+        "reviewer": "site-review-XQiMPxe-jrZG-ZDcZl3t_e65ZSvdCb7gmakFsfM4rvE",
+        "source_sha256": "b677baae38e2376cf34d1f420ba06f98471efb81f82b7c95d5329f10c81cf521",
+        "target_digest": "5ff561dcc913b9fb18df264ead78c097a358361dcbb13d32bbefd7117ed6f6cd"
+      },
+      "source": {
+        "authors": [
+          "David He",
+          "Daniel Tubbenhauer"
+        ],
+        "locator": "First version, page two, Conjecture One B dot One, part a. Revised version, page two, Conjecture One, first item.",
+        "path": "README.md",
+        "prior_credit": "David He and Daniel Tubbenhauer posed the monoid formula and proved the case with an injective extension of a projective indecomposable unit-group module. David He gave the group formula. He and Tubbenhauer derived the monoid formula from the existence of a unit-induced direct summand in a subsequent preprint. The Trureturing declaration establishes the direct-summand existence statement over algebraically closed fields.",
+        "revision": "e88609cac385c1cb9107e741ef9792223f3c579f",
+        "sha256": "b677baae38e2376cf34d1f420ba06f98471efb81f82b7c95d5329f10c81cf521"
+      },
+      "state": "ready",
+      "target_digest": "5ff561dcc913b9fb18df264ead78c097a358361dcbb13d32bbefd7117ed6f6cd"
     }
   }
 }
