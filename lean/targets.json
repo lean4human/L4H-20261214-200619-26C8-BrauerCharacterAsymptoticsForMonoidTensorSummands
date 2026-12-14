@@ -13,11 +13,11 @@
     "proposition": {
       "kind": "open-question",
       "state": "preparing",
-      "target_digest": "ba26ba0ea18fa686498a1b8b84e32fc07df550315fa2ba29bc9d3b1c3888adc2",
+      "target_digest": "5ff561dcc913b9fb18df264ead78c097a358361dcbb13d32bbefd7117ed6f6cd",
       "source": {
-        "revision": "795e9e41be67a1a126f839912f8fffe9a372e4a9",
+        "revision": "e88609cac385c1cb9107e741ef9792223f3c579f",
         "path": "README.md",
-        "sha256": "f8feefc4041d00412b452f6d37c7a1279164c5631b98047a73ffd5998c0bb59f",
+        "sha256": "b677baae38e2376cf34d1f420ba06f98471efb81f82b7c95d5329f10c81cf521",
         "authors": [
           "David He",
           "Daniel Tubbenhauer"
