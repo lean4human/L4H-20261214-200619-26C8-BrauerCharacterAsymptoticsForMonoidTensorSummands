@@ -45,9 +45,9 @@ def heTubbenhauerPRegular {G : Type*} [Group G] (p : ℕ) (g : G) : Prop :=
 
 /-- Match powers of the two primitive roots to lift roots of unity to the complex numbers. -/
 noncomputable def heTubbenhauerLift {k : Type*} [Field k]
-    (e : ℕ) (ζ : AlgebraicClosure k) (η : ℂ) (λ₀ : AlgebraicClosure k) : ℂ := by
+    (e : ℕ) (ζ : AlgebraicClosure k) (η : ℂ) (eigenvalue0 : AlgebraicClosure k) : ℂ := by
   classical
-  exact ∑ j : Fin e, if λ₀ = ζ ^ j.val then η ^ j.val else 0
+  exact ∑ j : Fin e, if eigenvalue0 = ζ ^ j.val then η ^ j.val else 0
 
 /-- At a p-regular element the eigenvalues are roots of unity. The roots multiset
 of the mapped characteristic polynomial supplies their algebraic multiplicities. -/
