@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "论文未在猜想句中单列 V 非零。若 V 为零，恒等反映迫使 M 平凡，正次数两序列均为零，原文以商定义的渐近等价无意义。冻结题面明定非零，保留商极限有意义的范围。",
+      "clause": "finite-split-domain",
+      "conclusion": "保留任意分裂域及有限幺半群的题域。FiniteDimensional 与 Nontrivial 分别给出有限维及维数为正，单位群的 Fintype 由 M 的有限性获得。",
+      "definitions": "Representation k M V 是到线性自同态乘法幺半群的保幺映射。Target 第 27 至 37 行用非零且无非平凡不变子空间刻画单模，用交换子中的任一自同态均为标量刻画分裂域。",
+      "dependencies": "依赖 Representation、CharP、FiniteDimensional、Nontrivial 及有限维代数的单模与半单商。kM 单模的维数至多为 dim kM，因为非零元素生成单模。",
+      "hypotheses": "有限维单模可选基实现为 Fin d → k。每个单模的自同态除环为 k，等价于有限维代数 kM 的半单商是 k 上的全矩阵代数的直积。有限幺半群的非可逆元构成双侧理想，故 kM 映到 kG，把非可逆元送到零。任一单 kG 模由此成为单 kM 模且自同态环相同，所以 k 也分裂 kG。",
+      "nonvacuity": "取 M 为平凡幺半群，任意域 k 及 V=k 可满足全部前提。正特征的具体例子见正则类条。",
+      "quantifiers": "全称量化 k、M、V、自然数 p、相应类型实例及作用 ρ。CharP k p 把 p 固定为域的特征，因而 p 为零或素数。",
+      "scope_and_credit": "README 第 21 行首句与 Target 第 81 至 83 行逐字对应。域和幺半群前提见 He 与 Tubbenhauer 第一版第 1 页第 1A 节。https://arxiv.org/pdf/2502.02849v1#page=1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "平凡 M 时前提自动成立。有限 M 中若某个 m 的作用可逆，取重复幂 mⁱ=mʲ 并在作用上消去，得 ρ(mʲ⁻ⁱ)=1。于是 mʲ⁻ⁱ=1，故 m 本身可逆。",
+      "clause": "identity-reflection",
+      "conclusion": "第 84 行表达恒等映射的原像恰为幺元，单位群限制因此忠实。",
+      "definitions": "Module.End 的幺元是恒等线性映射。保幺性已经保证 ρ(1)=1。",
+      "dependencies": "用 Representation 的乘法保持性质、单位的逆及有限幺半群的幂重复。",
+      "hypotheses": "将该条件限制到可逆元后，若 ρ(g)=ρ(h)，则 ρ(gh⁻¹)=1，从而 g=h。此推理在全 M 上只对可逆元可用。",
+      "nonvacuity": "取三元链半格为幺半群，最高元为幺元，乘积取较小元。在 V=k 上最高元作用为恒等，其余两个元素都作用为零。三元链半格代数的半单商分裂，此例保有两个作用相同的非可逆元。",
+      "quantifiers": "对每个 m ∈ M，若 ρ(m) 是 V 的恒等映射，则 m=1。",
+      "scope_and_credit": "README 第 21 行末句与 Target 第 84 行逐字对应。前提来自第一版猜想 1B.1 的起句，注 1B.3 解释其与群忠实性的关系。https://arxiv.org/pdf/2502.02849v1#page=2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 时张量幂是 k，空张量的作用为恒等，故 b(0)=1。正次数的张量幂有限维且非零，因而 b(n)≥1。",
+      "clause": "tensor-summand-count",
+      "conclusion": "每个内部直和项有自己的索引，同构的项由各自索引计入重数。有限维 kM 模可递归拆成不可分解项，Krull–Schmidt 定理使总数与分解选择无关。",
+      "definitions": "第 5 至 7 行的 U ≤ U.comap (action m) 表示 mU ⊆ U。第 9 至 14 行要求 U 非零，且不变子空间 A、B 若相交为零且和为 U，则一项为零。第 19 至 20 行要求所列子空间的内部直和等于整个张量幂。",
+      "dependencies": "用 PiTensorProduct.map、DirectSum.IsInternal、子空间的交与和，以及有限维模的 Krull–Schmidt 定理。",
+      "hypotheses": "PiTensorProduct.map 将同一个 ρ(m) 作用于 Fin n 的每个张量因子。逐项保乘与保幺给出对角幺半群作用。单位群 G 用后续量词中的 Mˣ 表示。",
+      "nonvacuity": "平凡 M 及 V=kᵈ 时每个基向量的生成空间为一项，计数为 dⁿ。重复的同构类型在一般 n 和 d 下确实能有多个索引。",
+      "quantifiers": "对每个 n∈ℕ 和自然数 b，存在由 Fin b 编号的一族子空间。每个成员对所有 m 不变。判定不可分解时遍历所有成对的不变子空间。",
+      "scope_and_credit": "README 第 5 行与 Target 第 5 至 25 行逐字对应。He 与 Tubbenhauer 第一版第 1 页第 1A 节定义 b(n) 并说明按重数计数。https://arxiv.org/pdf/2502.02849v1#page=1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零特征覆盖所有共轭类。正特征且 p 整除 |G| 时仍包括单位元类。若 p 不整除 |G|，所有类都正则。",
+      "clause": "regular-unit-classes",
+      "conclusion": "hregular 给出每个代表的正则性，hclasses 给出恰好一代表一类。任意顺序及同类代表的选择都可用。",
+      "definitions": "第 43 至 44 行在 p=0 时直接给出正则性。对正特征素数 p，p 不整除阶恰等价于该阶与 p 互素。",
+      "dependencies": "用有限群的 orderOf、共轭不改变阶、CharP 的域特征条件及有限集的代表选择。",
+      "hypotheses": "有限 M 的单位群有限，正则性由元素阶决定，因而在共轭及取逆下保持。g 的绑定类型是 Fin r → Mˣ。",
+      "nonvacuity": "取 k=𝔽₂，M=G=C₂，生成元作用取二维幺幂 Jordan 块。该作用反映恒等，唯一单模为平凡模，唯一正则类是单位元类。",
+      "quantifiers": "每个 t 对应正则元。每个正则 x∈Mˣ 都有唯一索引 t，使某个 y∈Mˣ 满足 y g_t y⁻¹=x。唯一性约束索引 t，允许多个共轭见证 y。",
+      "scope_and_credit": "README 第 7 行前三句与 Target 第 87 至 89 行逐字对应。正则类在第一版第 1 页第 1B 节引入。https://arxiv.org/pdf/2502.02849v1#page=1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "有限群至少有一个单模，即平凡一维模。单位元列的每一项等于该单模的维数。",
+      "clause": "simple-character-column",
+      "conclusion": "行的完备、唯一和取逆处的无权和给出原式 S_t。同构表示的特征多项式相同，换基或更换行代表不改变列和。",
+      "definitions": "第 39 至 41 行要求有与所有群元素作用相容的线性同构。第 75 行对这些行在 (g t)⁻¹ 的 Brauer 特征标值作无权和。",
+      "dependencies": "用 heTubbenhauerSimple、heTubbenhauerEquivalent、特征多项式的相似不变性及有限维代数的单模分类。",
+      "hypotheses": "kG 是有限维分裂代数，单模有限维，且单模同构类有限。选基后每个单模都出现在 hrows 所遍历的表示中。取逆后元素仍正则，故特征标可按该列定义。",
+      "nonvacuity": "复域上的 Q₈ 有四个一维单模和一个二维单模。S_1=6。中央元 −1 在四个一维模上作用为 1，在二维模上作用为 −I，故 S_{−1}=2。",
+      "quantifiers": "每个索引 i 都给出一个单表示。遍历所有自然数 d′ 及 Fin d′ → k 上的单表示 σ，恰有一个 i 使 simple i 与 σ 等价。",
+      "scope_and_credit": "README 第 8 至 9 行关于列和的原句与 Target 第 90 至 92 行逐字对应。列和的计算在第 75 行，实现 He 与 Tubbenhauer 第一版式 (1B.2) 的逆元列。https://arxiv.org/pdf/2502.02849v1#page=2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "e=1 时每个要提升的根都是 1。作用有重复特征值时，重集仍保留每一次出现。",
+      "clause": "brauer-eigenvalues",
+      "conclusion": "所得和是简单 kG 表示的复值 Brauer 特征标。零特征下，同一提升给出相应的普通复特征标值。",
+      "definitions": "LinearMap.charpoly 给出群作用的特征多项式。map 沿 k 到代数闭包的嵌入扩张系数。roots 是重集，逐项以 heTubbenhauerLift 提升后在 ℂ 求和。",
+      "dependencies": "用 LinearMap.charpoly、AlgebraicClosure、Polynomial.roots 和下条说明的单位根提升。",
+      "hypotheses": "若群元素的阶为 d，则其作用满足 Aᵈ=I。d 在正特征下与 p 互素，所以 Xᵈ−1 可分，每个特征值的 d 次幂为 1，因此它位于第 94 行给定的 e 阶单位根群内。",
+      "nonvacuity": "任一 d 维行在单位元处的特征多项式为 (X−1)ᵈ，提升后得到 d。",
+      "quantifiers": "对任意行 i 及正则代表元的逆，Brauer 特征标遍历映到代数闭包的特征多项式的全部根，按代数重数计。",
+      "scope_and_credit": "README 第 9 行的特征标定义与 Target 第 54 至 59 行逐字对应。复值的单位根实现展开了原式对不可约 Brauer 特征表的引用。https://arxiv.org/pdf/2502.02849v1#page=2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "L=1 时只有恒等根提升。e 可以大于 L，所用特征值和标量仍在 L 阶根群中。",
+      "clause": "compatible-root-lift",
+      "conclusion": "不同选择限制到 L 阶根群后仅差一个与 L 互素的幂自同构。g↦gʳ 置换正则共轭类并保持是否作标量作用。逐行有 φ′(g⁻¹)=φ((gʳ)⁻¹)，标量相位也同样换列，所以总和在重新编号后相同。",
+      "definitions": "第 47 至 50 行把唯一满足 λ=ζʲ 的指数 j∈Fin e 映到 ηʲ。该映射是两个 e 阶单位根群之间的乘法同构。",
+      "dependencies": "用 IsPrimitiveRoot、有限循环根群、Xᵉ−1 的可分性，以及共轭与群元素取幂的相容性。",
+      "hypotheses": "取所有正则元的阶的最小公倍数 L 可见 e 存在。L 为正，正特征时与 p 互素。两端都是代数闭域，Xᵉ−1 有 e 个不同根，根群循环，故两端本原根皆存在。",
+      "nonvacuity": "对复域上 C₃ 的忠实一维表示，可用任一对三阶本原根。不同提升交换两个非平凡列，求和仍得同一序列。",
+      "quantifiers": "e、ζ、η 对所有满足正性、阶整除、素性和本原根条件的选择全称量化。同一组参数用于所有行、所有正则元和每个标量项。",
+      "scope_and_credit": "README 第 9 行末句与 Target 第 93 至 95 行逐字对应。同一次复数提升解释式 (1B.2) 内标量和特征标相乘的约定。https://arxiv.org/pdf/2502.02849v1#page=2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 时，标量元的项为 1，非标量元仍由外层条件给出 0。作标量作用的可逆元总是包含幺元，也可包含别的可逆元。",
+      "clause": "scalar-unit-support",
+      "conclusion": "标量作用在共轭类内不变，因为标量算子和每个线性同构交换。由此可逐类使用条件项，恰好实现原式对标量类的限制。",
+      "definitions": "ρ(m)=a • 1 表示标量作用。成立时取其标量在 ℂ 的单位根提升并取 n 次幂，否则整项为零。",
+      "dependencies": "用 units 到 monoid 的强制转换、线性自同态的标量乘法和共同提升 heTubbenhauerLift。",
+      "hypotheses": "V 非零保证标量唯一。可逆元作用可逆，所以该标量非零。正则元阶为 d 时 aᵈ=1，因而包含在共同提升所覆盖的根群中。",
+      "nonvacuity": "Q₈ 的忠实二维复表示中，中央元 −1 作标量 −1，故给出振荡项。冻结中文的「G 中在 V 上作标量作用的元素」包含该元。",
+      "quantifiers": "heTubbenhauerScalarTerm 对每个输入元素 m 检查是否存在标量 a。第 76 行只将正则类代表 g_t 的底层可逆元传入。",
+      "scope_and_credit": "README 第 9 行关于 Z_V(G) 的句子与 Target 第 61 至 67 行逐字对应。He 与 Tubbenhauer 在第一版第 1B 节定义 Z_V(G) 和 ω_V。https://arxiv.org/pdf/2502.02849v1#page=1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 G 平凡时，唯一项满足 S_1=ω_V(1)=1，得到 a(n)=(dim V)ⁿ。非平凡标量相位可造成周期性系数。",
+      "clause": "scalar-weighted-formula",
+      "conclusion": "按共轭类求和及按单模同构类求和均无额外权重。复数的乘法交换性使维数幂放在和之前或之后都得到 README 的 a(n)。",
+      "definitions": "第 75 行是 S_t。第 76 行乘以标量提升的 n 次幂，在非标量类取零。第 77 行用维数的 n 次幂乘整个和，再除以单位群元素数。",
+      "dependencies": "用 Fintype.card、Module.finrank、复数自然数嵌入、有限和及前几条核对的特征标列和与根提升。",
+      "hypotheses": "Mˣ 有幺元，Fintype.card Mˣ > 0。分母在 ℂ 中取值，正特征下即使 p 整除 |G| 也可除。",
+      "nonvacuity": "Q₈ 的忠实二维复表示给出 a(n)=2ⁿ(6+2(−1)ⁿ)/8。C₂ 在 𝔽₂ 上的上述二维表示给出 a(n)=2ⁿ/2，说明复数分母处理了 p 整除群阶的情形。",
+      "quantifiers": "每个 n 的外层求和遍历 Fin r，内层遍历 Fin s。r 和 s 是完整代表系中的索引数。",
+      "scope_and_credit": "README 第 11 至 12 行与 Target 第 69 至 77 行逐字对应。第一版式 (1B.2) 和修订版式 (1) 完全对应。https://arxiv.org/pdf/2502.02849v1#page=2 https://arxiv.org/pdf/2502.02849v2#page=2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零次及有限多个早期 a(n)=0 与尾部条件相容。若序列在无限多个指标上取零，最终非零合取便不成立。",
+      "clause": "asymptotic-equivalence",
+      "conclusion": "存在性和全称合法序列消除了选择分解的影响。显式尾部非零使 Lean 中总定义的除法与原文最终有定义的商一致。目标要求该具体 a(n) 的商极限，恰对应第一分支。",
+      "definitions": "第 96 行的 a 是上一条的单位群特征标式。∀ᶠ n in Filter.atTop 等价于对所有足够大的 n。Filter.Tendsto 用 ℂ 的通常拓扑和 nhds 1 表示商极限。",
+      "dependencies": "用 Krull–Schmidt、实数范数诱导的复数拓扑及 Filter.atTop。群侧公式的文献引用是 He 的定理 1。",
+      "hypotheses": "每个张量幂是有限维 kM 模，Krull–Schmidt 给出计数存在且唯一，逐 n 的计数组成 b。单位群限制的公式由原题所引 David He 的群结果提供。",
+      "nonvacuity": "平凡 M、V=kᵈ 且 d≥1 时 b(n)=a(n)=dⁿ，商恒为 1，涵盖 n=0。",
+      "quantifiers": "先要求有一条 b:ℕ→ℕ 在每个 n 给出计数。再要求存在阈值，之后所有 n 都满足 a(n)≠0。最后对任一逐点合法的 b 要求复数商在自然数的 atTop 滤子上趋于 1。",
+      "scope_and_credit": "README 第 13 行与 Target 第 96 至 100 行逐字对应。商极限见原文第 1A 节，明确系数见猜想 1B.1(a)。定理 3A.2 和近邻的存在定理各有自己的结论。https://arxiv.org/pdf/2502.02849v1#page=1 https://arxiv.org/pdf/2502.02849v1#page=2 https://arxiv.org/abs/2408.04196",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f3ec44a481ef2da1b6965d60f9c0237e9ed411bcd026b72d0f031db64f145285",
+  "repository": "lean4human/L4H-20261214-200619-26C8-BrauerCharacterAsymptoticsForMonoidTensorSummands",
+  "reviewer_operation": "site-review-zeyvMsWJEiO_ev4JU4lm3x3l1joapcXZwZrX6GaQS0k",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "冻结管理详情与 HTTP 200 的审核坐标回执一致，修订 1 固定提交 795e9e41be67a1a126f839912f8fffe9a372e4a9。注册详情中的永久题号、发布修订和仓库坐标均对应。冻结 README 的题名、陈述、出处和假设与发布请求一致。英文和中文登记正文逐项吻合，管理读回增加学科元数据。冻结 Target、0340 实施件和发布请求及登记读回解码后的 Lean 文本逐字节一致，含末尾换行。SHA-256 与管理坐标及 SHA256SUMS 相符，原新四项摘要均通过复算。0315 到 0340 的发布请求仅变更 Lean 文本。十二项辅助定义保持一致，目标由带占位证明的 wishpool_challenge 改为同序全称绑定的 wishpool_target_prop，三个结论分量保留。实施复核为静态核对。\n\n直接查看两个固定 PDF 的第 2 页，PDF 摘要均与来源身份记录一致。首页署名按 David He、Daniel Tubbenhauer 的顺序，版本历史为 2025 年 2 月 5 日与 11 月 8 日。第一版第 1 页第 1A 节定义有限幺半群、特征 p 的分裂域和 b(n)，并以 b(n)/a(n)→1 定义渐近等价。第 1B 节说明标量可逆元集和正则代表系。第 2 页猜想 1B.1(a) 的式 (1B.2) 明写 1/|G|、标量相位与维数的 n 次幂，紧随其后的句子指定逆元列和并引用 He 的群公式。v2 的第 2 页猜想 1 第 1 项及式 (1) 保留相同假设和公式，登记中的 open-as-of 日期对应这一版本。冻结题号的范围是该首分支，收敛速度、绝对误差及组成长度是另外的问题。论文猜想句未显式排除零模，冻结版将有限维和非零写明。若 V=0 而 M 平凡，正次数 b 和 a 均为零且原文的商无定义。将最终非零写成独立合取也保证 Lean 的总除法表达原文的商极限。https://arxiv.org/pdf/2502.02849v1#page=1 https://arxiv.org/pdf/2502.02849v1#page=2 https://arxiv.org/pdf/2502.02849v2#page=2\n\n第一版第 3 至 4 页定理 3A.2 与 v2 同页定理 1 是附加条件下的证明。某个单 kG 模的投射盖按非可逆元作用为零延拓后，须为内射 kM 模。原文所列计算属于验证实例的证据。David He 的群侧定理 1 归功由两版原文及后续预印本的交叉引用确认，群论文正文未另行核验。后续论文 arXiv:2508.04054v1 第 1 页明设代数闭域，第 11 至 12 页从猜想 3A.2 的直和项前提经张量恒等式 (3A.3) 推出 (3A.1)，并在定理 3A.5 处理群内射情形。证明段中出现的 l(n) 与同段所用的直和项图及式 (3A.1) 的 b(n) 有记号冲突，固定目标依式 (3A.1) 的 b(n) 读取。https://arxiv.org/pdf/2502.02849v1#page=3 https://arxiv.org/pdf/2502.02849v2#page=3 https://arxiv.org/abs/2408.04196 https://arxiv.org/pdf/2508.04054v1#page=1 https://arxiv.org/pdf/2508.04054v1#page=11 https://arxiv.org/pdf/2508.04054v1#page=12\n\nTrureturing 固定提交 dfe5f8eb46c599d06897117dea32d97e8acb9f34 中公开的 result : claim 要求 IsAlgClosed，给出某次数中有非零不变直和项及不变补空间，所有非可逆元在该项上为零。第 758 行的私有引理对任意域的非零输入给出正次数的相应存在性。静态计数衔接可取该正次数 d，将 V 的 d 次幂写成该项和补空间 C 的直和。n=qd+r 时，除全取 C 的一项外，各项都由单位群延拓，限制前后的直和项数相同。因此两种计数之差的绝对值至多为 (dim C)^q (dim V)^r，对非零 V 为 o((dim V)^n)。第一版命题 2.1 用于 G 给出群侧计数至少为 (dim V)^n 的固定正倍数。结合该下界、计数差的估计和 He 的群侧公式，即可传递商极限。固定公开声明的结论止于直和项存在，当前复核的是原题登记。https://arxiv.org/pdf/2502.02849v1#page=2 https://github.com/the-omega-institute/trureturing/issues/44291 https://github.com/the-omega-institute/trureturing/blob/dfe5f8eb46c599d06897117dea32d97e8acb9f34/D5/S3/HomologicalAlgebra/HeTubbenhauerTensorPowerSummand.lean#L758 https://github.com/the-omega-institute/trureturing/blob/dfe5f8eb46c599d06897117dea32d97e8acb9f34/D5/S3/HomologicalAlgebra/HeTubbenhauerTensorPowerSummand.lean#L875\n\n格式对照 Ateş 7.3 的 evidence.json，并核对其引用的 Daugherty 6.2 实际请求及本地发布接口的 ProblemReviewInput 结构。该请求响应为 HTTP 200，管理状态读回为 submitted，披露回执为 accepted。移除 agentDisclosure 后的规范 JSON SHA-256 与披露回执的 requestDigest 相等。此处的 revision、sourceRevision、targetDigest 位于顶层，review_scope、双语纯正文 reading 和逐字 clauses 位于 proposal，supported 和逐条 matches 及数学论证位于 audit。",
+  "source_digest": "f8feefc4041d00412b452f6d37c7a1279164c5631b98047a73ffd5998c0bb59f",
+  "target_id": "proposition"
+}
